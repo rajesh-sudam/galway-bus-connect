@@ -5,16 +5,27 @@ import TransportTips from "@/components/TransportTips";
 import IssueForm from "@/components/IssueForm";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
+import bgTexture from "@/assets/bg-texture.jpg";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div
+      className="min-h-screen"
+      style={{
+        backgroundImage: `url(${bgTexture})`,
+        backgroundSize: "cover",
+        backgroundAttachment: "fixed",
+        backgroundPosition: "center",
+      }}
+    >
       <Navbar />
       <Hero />
-      <RoutesSection />
-      <TransportTips />
-      <IssueForm />
-      <FAQ />
+      <div className="backdrop-blur-sm bg-background/70">
+        <RoutesSection />
+        <TransportTips />
+        <IssueForm />
+        <FAQ />
+      </div>
       <Footer />
     </div>
   );
